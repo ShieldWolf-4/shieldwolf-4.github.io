@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
     "astro": "^7.4.14"
   }
 }
