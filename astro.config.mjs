@@ -3,17 +3,18 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 
-const isBuild = process.argv.includes('build');
+const isDev = process.argv.includes('dev');
 
 export default defineConfig({
   site: 'https://shieldwolf-4.github.io',
   output: 'static',
-
   integrations: [
     react(),
-    ...(!isBuild ? [keystatic()] : []),
+    ...(isDev ? [keystatic()] : []),
   ],
-
+  vite: {
+    plugins: [tailwindcss()],
+  },
   fonts: [
     {
         provider: fontProviders.fontshare(),
@@ -23,8 +24,4 @@ export default defineConfig({
         fallbacks: ['system-ui', 'sans-serif'],
     },
   ],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });
