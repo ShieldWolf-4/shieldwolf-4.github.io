@@ -12,8 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "@keystatic/next": "^5.0.5",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

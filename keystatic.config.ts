@@ -1,54 +1,42 @@
-import { config, fields, collection } from '@keystatic/core';
+import { config, fields, singleton } from '@keystatic/core';
+
+const ringImageField = fields.image({
+  label: 'Image',
+  directory: 'public/images/header-images',
+  publicPath: '/images/header-images/',
+  validation: { isRequired: true },
+});
 
 export default config({
-  // Local files while running `astro dev`; Keystatic Cloud on the deployed site.
-  storage: import.meta.env.DEV ? { kind: 'local' } : { kind: 'cloud' },
-  cloud: {
-    // TODO: replace with the identifier from your Keystatic Cloud project's settings page.
-    project: 'your-team/your-project',
+  storage: {
+    kind: 'local',
   },
   ui: {
     brand: { name: 'Randal Heath' },
   },
-  collections: {
-    galleries: collection({
-      label: 'Galleries',
-      slugField: 'title',
-      path: 'src/content/galleries/*',
-      format: { contentField: 'description' },
-      entryLayout: 'content',
-      columns: ['title', 'date'],
+  singletons: {
+    profile: singleton({
+      label: 'Header Images',
+      path: 'src/content/header-images',
       schema: {
-        title: fields.slug({ name: { label: 'Title' } }),
-        date: fields.date({
-          label: 'Date',
-          defaultValue: { kind: 'today' },
-        }),
-        cover: fields.image({
-          label: 'Cover image',
-          directory: 'src/assets/galleries',
-          publicPath: '../../assets/galleries/',
+        logo: fields.image({
+          label: 'Logo',
+          directory: 'public/images/header-images',
+          publicPath: '/images/header-images/',
           validation: { isRequired: true },
         }),
-        coverAlt: fields.text({ label: 'Cover alt text' }),
-        photos: fields.array(
-          fields.object({
-            image: fields.image({
-              label: 'Photo',
-              directory: 'src/assets/galleries',
-              publicPath: '../../assets/galleries/',
-              validation: { isRequired: true },
-            }),
-            alt: fields.text({ label: 'Alt text' }),
-            caption: fields.text({ label: 'Caption', multiline: true }),
-          }),
-          {
-            label: 'Photos',
-            itemLabel: (props) =>
-              props.fields.caption.value || props.fields.alt.value || 'Photo',
-          }
-        ),
-        description: fields.markdoc({ label: 'Description' }),
+        ringOne: fields.array(ringImageField,{
+          label: 'Ring One (12 Images - Inner, Slowest, Smallest)',
+          validation: { length: { min: 12, max: 12 } },
+        }),
+        ringTwo: fields.array(ringImageField,{
+          label: 'Ring Two (12 Images - Middle, Medium Speed, Medium Size)',
+          validation: { length: { min: 12, max: 12 } },
+        }),
+        ringThree: fields.array(ringImageField,{
+          label: 'Ring Three (12 Images - Outer, Fastest, Largest)',
+          validation: { length: { min: 12, max: 12 } },
+        })
       },
     }),
   },

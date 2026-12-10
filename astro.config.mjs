@@ -1,5 +1,14 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 
-// https://astro.build/config
-export default defineConfig({});
+const isBuild = process.argv.includes('build');
+
+export default defineConfig({
+  site: 'https://shieldwolf-4.github.io',
+  output: 'static',
+  integrations: [
+    react(),
+    ...(!isBuild ? [keystatic()] : []),
+  ],
+});
