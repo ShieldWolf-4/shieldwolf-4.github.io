@@ -42,6 +42,26 @@ const rings = [
 
 ---
 
-<Layout title="My Astro Site">
+<Layout title="Home">
+	<header class="header-animation">
+		{logo && <img src={logo} alt="Site Logo" class="center-logo" />}
+
+{rings.map((ring) => (
+        <div
+          class="ring-entrance"
+          style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
+        >
+          <div class="header-track">
+            {ring.images.map((src, index) => (
+              <div class="header-slot" style={`--i: ${index};`}>
+                
+                  <img src={src} alt="" class="ring-image" />
+                
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+	</header>
   <p>Paragraph text</p>
 </Layout>
