@@ -1,7 +1,6 @@
 
 @import "tailwindcss";
 
-
 @layer base {
     p {
       font-family: var(--font-author);
