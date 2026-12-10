@@ -1,20 +1,47 @@
 ---
 
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
+const reader = createReader(process.cwd(), keystaticConfig);
+const headerAnimationData = await reader.singletons.headerAnimation.read();
+
+const logo = headerAnimationData?.logo ?? '';
+
+const rings = [
+	{
+		name: 'Ring 1',
+		images: headerAnimationData?.ringOne ?? [],
+		radius: '150px',
+		size: '46px',
+		duration: '60s',
+		delay: '0.2s',
+		zIndex: 3,
+	},
+	{
+		name: 'Ring 2',
+		images: headerAnimationData?.ringTwo ?? [],
+		radius: '235px',
+		size: '60px',
+		duration: '42s',
+		delay: '0.7s',
+		zIndex: 2,
+	},
+	{
+		name: 'Ring 3',
+		images: headerAnimationData?.ringThree ?? [],
+		radius: '330px',
+		size: '76px',
+		duration: '28s',
+		delay: '1.2s',
+		zIndex: 1,
+	},
+];
+
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="My Astro Site">
+  <p>Paragraph text</p>
+</Layout>

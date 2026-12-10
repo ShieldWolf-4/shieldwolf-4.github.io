@@ -15,7 +15,7 @@ export default config({
     brand: { name: 'Randal Heath' },
   },
   singletons: {
-    profile: singleton({
+    headerAnimation: singleton({
       label: 'Header Images',
       path: 'src/content/header-images',
       schema: {
