@@ -8,13 +8,95 @@
     }
 }
 
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.navbar-wrapper {
+  position: fixed;
+  top: 15px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 300px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.navbar-right {
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+  color: #808080;
+  padding: 10px;
+  width: 200px;
+  margin: 0 auto;
+  font-family: var(--font-author);
+  font-size: 18px;
+  border-radius: 50px;
+  border: 1px solid #808080;
+}
+
+.navbar-left {
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+  color: #808080;
+  padding: 10px;
+  width: 50px;
+  margin: 0 auto;
+  font-family: var(--font-author);
+  font-size: 18px;
+  border-radius: 50px;
+  border: 1px solid #808080;
+}
+
+.nav-link {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.nav-link:hover {
+  color: #000;
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.4s cubic-bezier(0, -0.01, 0, 1.25) forwards;
+  animation-delay: 1.5s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Header Animation Start */
 
-* {
+/* * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-  }
+  } */
+    /* test removal */
+
+  .mask1 {
+  -webkit-mask-image: linear-gradient(black, transparent);
+  mask-image: linear-gradient(transparent 0%, black 15%, black 85%, transparent 100%);
+ }
+
+ .mask2 {
+  -webkit-mask-image: linear-gradient(black, transparent);
+  mask-image: radial-gradient(transparent 10%, black 70%);
+ }
 
   .header-animation {
     position: relative;
@@ -26,11 +108,18 @@
   }
 
   .center-logo {
-    position: relative;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10;
-    width: 420px;
+    display: block;
+    width: 85%;
     height: auto;
-    object-fit: contain;
+    max-width: 400px;
+    min-width: 350px;
+    /* object-fit: contain; */
+    /* test removal */
   }
 
   .ring-entrance {
@@ -40,7 +129,7 @@
     place-items: center;
     opacity: 0;
     transform: scale(0.85);
-    animation: appear 0.8s ease-out var(--delay) forwards;
+    animation: appear 0.6s cubic-bezier(0, -0.01, 0, 1) var(--delay) forwards;
     pointer-events: none;
   }
 
@@ -60,9 +149,10 @@
     transform: translate(-50%, -50%) rotate(calc(var(--i) * 30deg)) translateX(var(--radius));
   }
 
-  .header-upright {
+  /* .header-upright {
     transform: rotate(calc(var(--i) * -30deg));
-  }
+  } */
+   /* test removal */
 
   .ring-image {
     display: block;
@@ -76,6 +166,10 @@
   }
 
   @keyframes appear {
+    from {
+      opacity: 0;
+      transform: scale(1.25);
+    }
     to {
       opacity: 1;
       transform: scale(1);
@@ -91,13 +185,13 @@
     }
   }
 
-  @keyframes counter-spin {
+  /* @keyframes counter-spin {
     from {
       transform: rotate(0deg);
     }
     to {
       transform: rotate(-360deg);
     }
-  }
+  } */
 
 /* Header Animation End */

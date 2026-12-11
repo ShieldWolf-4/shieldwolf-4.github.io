@@ -39,5 +39,17 @@ export default config({
         })
       },
     }),
+    profilePicture: singleton({
+      label: 'Profile Picture',
+      path: 'src/content/profile-picture',
+      schema: {
+        image: fields.image({
+          label: 'Profile Picture',
+          directory: 'public/images/profile-picture',
+          publicPath: '/images/profile-picture/',
+          validation: { isRequired: true },
+        })
+      },
+    }),
   },
 });

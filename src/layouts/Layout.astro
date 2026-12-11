@@ -23,6 +23,14 @@ const { title } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body class="bg-taupe-800 text-white">
+	  <div class="navbar-wrapper">
+		<div class="navbar-left fade-in-up"></div>
+		<div class="navbar-right fade-in-up">
+			<a href="/work" class="nav-link">WORK</a>
+			<a href="/contact" class="nav-link">CONTACT</a>
+		</div>
+			
+		</div>
 		<slot />
 	</body>
 </html>

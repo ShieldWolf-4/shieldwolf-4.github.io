@@ -14,8 +14,8 @@ const rings = [
 	{
 		name: 'Ring 1',
 		images: headerAnimationData?.ringOne ?? [],
-		radius: '150px',
-		size: '46px',
+		radius: '250px',
+		size: '93px',
 		duration: '60s',
 		delay: '0.2s',
 		zIndex: 3,
@@ -23,8 +23,8 @@ const rings = [
 	{
 		name: 'Ring 2',
 		images: headerAnimationData?.ringTwo ?? [],
-		radius: '235px',
-		size: '60px',
+		radius: '425px',
+		size: '120px',
 		duration: '42s',
 		delay: '0.7s',
 		zIndex: 2,
@@ -32,8 +32,8 @@ const rings = [
 	{
 		name: 'Ring 3',
 		images: headerAnimationData?.ringThree ?? [],
-		radius: '330px',
-		size: '76px',
+		radius: '630px',
+		size: '155px',
 		duration: '28s',
 		delay: '1.2s',
 		zIndex: 1,
@@ -43,12 +43,12 @@ const rings = [
 ---
 
 <Layout title="Home">
-	<header class="header-animation">
+	<header class="header-animation mask1">
 		{logo && <img src={logo} alt="Site Logo" class="center-logo" />}
 
 {rings.map((ring) => (
         <div
-          class="ring-entrance"
+          class="ring-entrance mask2"
           style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
         >
           <div class="header-track">
