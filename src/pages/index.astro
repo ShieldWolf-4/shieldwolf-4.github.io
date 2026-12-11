@@ -40,6 +40,9 @@ const rings = [
 	},
 ];
 
+const profilePictureData = await reader.singletons.profilePicture.read();
+const profilePicture = profilePictureData?.image ?? '';
+
 ---
 
 <Layout title="Home">
@@ -63,5 +66,7 @@ const rings = [
         </div>
       ))}
 	</header>
+	<hr>
   <p>Paragraph text</p>
+<img src={profilePicture} alt="Profile Picture" class="profile-picture"/>
 </Layout>
