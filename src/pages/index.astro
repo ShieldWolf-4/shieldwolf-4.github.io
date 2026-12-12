@@ -7,6 +7,8 @@ import keystaticConfig from '../../keystatic.config';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
+const profile = await reader.singletons.profile.readOrThrow();
+
 const navbarLogoData = await reader.singletons.navbarLogo.read();
 const headerAnimationData = await reader.singletons.headerAnimation.read();
 const profilePictureData = await reader.singletons.profilePicture.read();
@@ -65,7 +67,7 @@ const socialIcons = [
 
 ---
 
-<Layout title="Home">
+<Layout title={`${profile.name} - Home`}>
 
 	<header class="header-animation mask1">
 		{logo && <img src={logo} alt="Site Logo" class="center-logo" />}
@@ -103,7 +105,7 @@ const socialIcons = [
 			<img src={socialIcons[1].images} />
 		</a>
 	</div>
-	<div class="profile-icon">
+	<div class="profile-icon" >
 		<a href="https://www.youtube.com/@ThatGuyShieldWolf" target="_blank" rel="noopener noreferrer">
 			<img src={socialIcons[2].images} />
 		</a>

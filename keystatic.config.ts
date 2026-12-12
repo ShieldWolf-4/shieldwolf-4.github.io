@@ -15,6 +15,17 @@ export default config({
     brand: { name: 'Randal Heath' },
   },
   singletons: {
+    profile: singleton({
+      label: 'Profile',
+      path: 'src/content/profile',
+      format: 'json',
+      schema: {
+        name: fields.text({
+          label: 'Name',
+          validation: { length: { min: 1 } },
+        }),
+      },
+    }),
     navbarLogo: singleton({
       label: 'Navbar Logo',
       path: 'src/content/navbar-logo',

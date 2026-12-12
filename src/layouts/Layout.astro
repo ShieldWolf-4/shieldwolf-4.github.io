@@ -83,23 +83,28 @@ const socialIcons = [
 		<title>{title}</title>
 	</head>
 	<body class="bg-taupe-800 text-white">
-	  <div class="navbar-wrapper">
+
+	<div class="navbar-wrapper">
 		<div class="navbar-left fade-in-up">
-			<img class="navbar-logo" src={navbarLogo} alt="Navbar Logo" class="navbar-logo" />
+			<a href="/">
+				<img class="navbar-logo" src={navbarLogo} alt="Navbar Logo" class="navbar-logo" />
+			</a>
 		</div>
+
 		<div class="navbar-right fade-in-up">
 			<a href="/work" class="nav-link">WORK</a>
 			<a href="/contact" class="nav-link">CONTACT</a>
 		</div>
 			
-		</div>
+	</div>
+
 		<slot />
 		<footer class="footer-animation mask1">
 		
 		<div class="footer-content">
 			<h1>CONTACT ME</h1>
 				<div class="contact-button">
-					<a href="">CONTACT</a>
+					<a href="/contact">CONTACT</a>
 				</div>
 		</div>
 
@@ -120,5 +125,12 @@ const socialIcons = [
 			</div>
 		))}
 	</footer>
+	<div class="footer-copyright">
+		<p>&copy; <span id="year"></span> Randal Heath</p>
+	</div>
 	</body>
 </html>
+
+<script>
+	document.getElementById('year').textContent = new Date().getFullYear();
+</script>
