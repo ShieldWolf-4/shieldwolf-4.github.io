@@ -3,12 +3,20 @@
 
 @layer base {
     p {
-      font-family: var(--font-author);
+      
+    }
+}
+
+.paragraph-text {
+  font-family: var(--font-author);
       font-size: 22px;
+      line-height: 1.25;
       width: 90%;
       max-width: 522px;
-      margin: 0 auto;
-    }
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 50px;
+      margin-bottom: 50px;
 }
 
 html, body {
@@ -244,5 +252,18 @@ hr {
 
 .social-link:hover {
   outline: 2px solid #000;
-  padding: 9px;
+  padding: 10px;
 }
+
+/* Footer Start */
+
+.footer-animation {
+    position: relative;
+    width: 100vw;
+    height: 285px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+/* Footer End */

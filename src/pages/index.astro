@@ -66,26 +66,28 @@ const socialIcons = [
 ---
 
 <Layout title="Home">
+
 	<header class="header-animation mask1">
 		{logo && <img src={logo} alt="Site Logo" class="center-logo" />}
 
-{rings.map((ring) => (
-        <div
-          class="ring-entrance mask2"
-          style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
-        >
-          <div class="header-track">
-            {ring.images.map((src, index) => (
-              <div class="header-slot" style={`--i: ${index};`}>
-                
-                  <img src={src} alt="" class="ring-image" />
-                
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+		{rings.map((ring) => (
+			<div
+			class="ring-entrance mask2"
+			style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
+			>
+			<div class="header-track">
+				{ring.images.map((src, index) => (
+				<div class="header-slot" style={`--i: ${index};`}>
+					
+					<img src={src} alt="" class="ring-image" />
+					
+				</div>
+				))}
+			</div>
+			</div>
+		))}
 	</header>
+
 	<hr>
 
 <img src={profilePicture} alt="Profile Picture" class="profile-picture"/>
@@ -108,12 +110,14 @@ const socialIcons = [
 	</div>
 </div>
 
+<div class="paragraph-text">
   <p>Hey! My name is Randal, I am a freelance graphic designer who specializes in brand, logo, and web design, among other things.
 
 	<br><br>I have a passion for all things design, and always find a path forward, no matter the circumstance.
 
 	<br><br>Check out my resume below, and request references via the contact page.
   </p>
+</div>
 
 <hr>
 

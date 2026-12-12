@@ -14,8 +14,60 @@ const { title } = Astro.props;
 const reader = createReader(process.cwd(), keystaticConfig);
 
 const navbarLogoData = await reader.singletons.navbarLogo.read();
+const headerAnimationData = await reader.singletons.headerAnimation.read();
+const profilePictureData = await reader.singletons.profilePicture.read();
+const socialIconsData = await reader.singletons.socialIcons.read();
+
 const navbarLogo = navbarLogoData?.logo ?? '';
 
+const logo = headerAnimationData?.logo ?? '';
+
+const rings = [
+	{
+		name: 'Ring 1',
+		images: headerAnimationData?.ringOne ?? [],
+		radius: '250px',
+		size: '93px',
+		duration: '60s',
+		delay: '0.2s',
+		zIndex: 3,
+	},
+	{
+		name: 'Ring 2',
+		images: headerAnimationData?.ringTwo ?? [],
+		radius: '425px',
+		size: '120px',
+		duration: '42s',
+		delay: '0.7s',
+		zIndex: 2,
+	},
+	{
+		name: 'Ring 3',
+		images: headerAnimationData?.ringThree ?? [],
+		radius: '630px',
+		size: '155px',
+		duration: '28s',
+		delay: '1.2s',
+		zIndex: 1,
+	},
+];
+
+const profilePicture = profilePictureData?.image ?? '';
+
+const socialIcons = [
+	{
+		name: 'Instagram',
+		images: socialIconsData?.instagramIcon ?? '',
+	},
+	{
+		name: 'Twitter',
+		images: socialIconsData?.linkedinIcon ?? '',
+	},
+	{
+		name: 'LinkedIn',
+		images: socialIconsData?.youtubeIcon ?? '',
+	},
+];
 
 ---
 
@@ -42,5 +94,25 @@ const navbarLogo = navbarLogoData?.logo ?? '';
 			
 		</div>
 		<slot />
+		<footer class="footer-animation mask1">
+		<h1>CONTACT ME</h1>
+
+		{rings.map((ring) => (
+			<div
+			class="ring-entrance mask2"
+			style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
+			>
+				<div class="header-track">
+					{ring.images.map((src, index) => (
+					<div class="header-slot" style={`--i: ${index};`}>
+						
+						<img src={src} alt="" class="ring-image" />
+						
+					</div>
+					))}
+				</div>
+			</div>
+		))}
+	</footer>
 	</body>
 </html>
