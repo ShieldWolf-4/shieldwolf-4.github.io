@@ -264,6 +264,10 @@ hr {
   /* padding: 12px; */
 }
 
+.bio {
+  text-align: center;
+}
+
 /* Footer Start */
 
 .footer-animation {

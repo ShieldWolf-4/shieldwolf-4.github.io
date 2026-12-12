@@ -24,6 +24,10 @@ export default config({
           label: 'Name',
           validation: { length: { min: 1 } },
         }),
+        bio: fields.text({
+          label: 'Bio',
+          multiline: true,
+        }),
       },
     }),
     navbarLogo: singleton({
