@@ -239,7 +239,7 @@ hr {
   margin-bottom: 50px;
 }
 
-.social-link-container {
+.profile-links {
   height: 60px;
   display: flex;
   justify-content: center;
@@ -247,7 +247,7 @@ hr {
   margin-top: 20px;
 }
 
-.social-link {
+.profile-icon {
   width: 60px;
   height: 60px;
   border-radius: 10px;
@@ -257,7 +257,7 @@ hr {
   outline-offset: -5px;
 }
 
-.social-link:hover {
+.profile-icon:hover {
   outline: 2px solid #000;
   padding: 10px;
 }
