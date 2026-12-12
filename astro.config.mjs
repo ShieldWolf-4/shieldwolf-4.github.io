@@ -23,5 +23,12 @@ export default defineConfig({
         weights: ['400'],
         fallbacks: ['system-ui', 'sans-serif'],
     },
+    {
+        provider: fontProviders.fontshare(),
+        name: 'Satoshi',
+        cssVariable: '--font-satoshi',
+        weights: ['500'],
+        fallbacks: ['system-ui', 'sans-serif'],
+    },
   ],
 });

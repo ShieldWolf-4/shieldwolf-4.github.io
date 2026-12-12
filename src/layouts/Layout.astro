@@ -95,16 +95,22 @@ const socialIcons = [
 		</div>
 		<slot />
 		<footer class="footer-animation mask1">
-		<h1>CONTACT ME</h1>
+		
+		<div class="footer-content">
+			<h1>CONTACT ME</h1>
+				<div class="contact-button">
+					<a href="">CONTACT</a>
+				</div>
+		</div>
 
 		{rings.map((ring) => (
 			<div
-			class="ring-entrance mask2"
+			class="footer-ring-entrance mask2"
 			style={`--radius: ${ring.radius}; --size: ${ring.size}; --duration: ${ring.duration}; --delay: ${ring.delay}; z-index: ${ring.zIndex};`}
 			>
-				<div class="header-track">
+				<div class="footer-track">
 					{ring.images.map((src, index) => (
-					<div class="header-slot" style={`--i: ${index};`}>
+					<div class="footer-slot" style={`--i: ${index};`}>
 						
 						<img src={src} alt="" class="ring-image" />
 						
