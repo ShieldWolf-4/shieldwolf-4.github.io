@@ -6,7 +6,13 @@ import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
 const reader = createReader(process.cwd(), keystaticConfig);
+
+const navbarLogoData = await reader.singletons.navbarLogo.read();
 const headerAnimationData = await reader.singletons.headerAnimation.read();
+const profilePictureData = await reader.singletons.profilePicture.read();
+const socialIconsData = await reader.singletons.socialIcons.read();
+
+const navbarLogo = navbarLogoData?.logo ?? '';
 
 const logo = headerAnimationData?.logo ?? '';
 
@@ -40,8 +46,22 @@ const rings = [
 	},
 ];
 
-const profilePictureData = await reader.singletons.profilePicture.read();
 const profilePicture = profilePictureData?.image ?? '';
+
+const socialIcons = [
+	{
+		name: 'Instagram',
+		images: socialIconsData?.instagramIcon ?? '',
+	},
+	{
+		name: 'Twitter',
+		images: socialIconsData?.linkedinIcon ?? '',
+	},
+	{
+		name: 'LinkedIn',
+		images: socialIconsData?.youtubeIcon ?? '',
+	},
+];
 
 ---
 
@@ -67,6 +87,34 @@ const profilePicture = profilePictureData?.image ?? '';
       ))}
 	</header>
 	<hr>
-  <p>Paragraph text</p>
+
 <img src={profilePicture} alt="Profile Picture" class="profile-picture"/>
+
+<div class="social-link-container">
+	<div class="instagram-link social-link">
+		<a href="">
+			<img src={socialIcons[0].images} />
+		</a>
+	</div>
+	<div class="instagram-link social-link">
+		<a href="">
+			<img src={socialIcons[1].images} />
+		</a>
+	</div>
+	<div class="instagram-link social-link">
+		<a href="">
+			<img src={socialIcons[2].images} />
+		</a>
+	</div>
+</div>
+
+  <p>Hey! My name is Randal, I am a freelance graphic designer who specializes in brand, logo, and web design, among other things.
+
+	<br><br>I have a passion for all things design, and always find a path forward, no matter the circumstance.
+
+	<br><br>Check out my resume below, and request references via the contact page.
+  </p>
+
+<hr>
+
 </Layout>

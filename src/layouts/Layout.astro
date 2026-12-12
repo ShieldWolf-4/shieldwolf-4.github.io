@@ -2,12 +2,20 @@
 
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../keystatic.config';
 
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
+
+const reader = createReader(process.cwd(), keystaticConfig);
+
+const navbarLogoData = await reader.singletons.navbarLogo.read();
+const navbarLogo = navbarLogoData?.logo ?? '';
+
 
 ---
 
@@ -24,7 +32,9 @@ const { title } = Astro.props;
 	</head>
 	<body class="bg-taupe-800 text-white">
 	  <div class="navbar-wrapper">
-		<div class="navbar-left fade-in-up"></div>
+		<div class="navbar-left fade-in-up">
+			<img class="navbar-logo" src={navbarLogo} alt="Navbar Logo" class="navbar-logo" />
+		</div>
 		<div class="navbar-right fade-in-up">
 			<a href="/work" class="nav-link">WORK</a>
 			<a href="/contact" class="nav-link">CONTACT</a>
